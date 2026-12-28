@@ -1,11 +1,8 @@
-# Manent band: hardware
+# Vade Manent (`manent-band`): hardware
 
-Hardware design of the Manent band: a small pod on a strap or a clip that listens for
-speech around its wearer, records it, and hands it to the phone over Bluetooth LE. It is
-the always-listening sibling of the ring in `manent-ring`, in the form of Amazon's Bee.
-Firmware and radio protocol live in the `mnemo-band` repository.
+> **2026-12-28 product direction update (Vade ecosystem):** the neck pendant variant (`manent-pendant`) has been retired. `Vade Manent` is now a wrist-only minimalist **dead-front watch/band** (`42 × 23 × 8.8 mm` flat Grade-5 titanium case, smoked mineral glass with hidden monochrome micro-PMOLED waking 2–3 s for time/notification triage, silent LRA haptics, hard-wired vermilion privacy LED, standard `18 mm` quick-release lugs, `150–180 mAh` cell for 5–7 days, and `3×` IP67 rear contacts + `±14 mm` magnets for strap-on charging on Vade Hub's left flank). The PCB/CAD revision below reflects the earlier screenless Bee-style draft and will be updated to the `42 × 23 × 8.8 mm` dead-front watch envelope in the next hardware iteration.
 
-Public page: [manentlabs.it/en/band/](https://manentlabs.it/en/band/) (English), [manentlabs.it/banda/](https://manentlabs.it/banda/) (Italian).
+Public page: [vade.rinascimento-digitale.org/en/manent/](https://vade.rinascimento-digitale.org/en/manent/) (English), [vade.rinascimento-digitale.org/manent/](https://vade.rinascimento-digitale.org/manent/) (Italian).
 
 Nothing here has been built or measured. This is a first design on paper, checked by
 scripts, and several of its choices still wait for the project owner.

@@ -29,7 +29,7 @@ is the whole difference, and every change from the ring's design follows from it
 | A pod that comes out of its strap and also fits a clip | `mnemo-band`, and what Bee ships |
 | Pod 36 x 19 x 9 mm | draft, from the space budget |
 | Two microphones, one button in the middle of the outer face | draft, as on Bee |
-| Closed pod, charged through two pads on its back; no USB socket | draft |
+| Closed pod, charged through flush symmetric `GND-VBUS-GND` back pads + 2 end-zone magnets; no USB socket | draft |
 | No vibration motor | draft: there is no room for one in the slim pod |
 
 ## Button
@@ -157,11 +157,24 @@ reference takes a 0603 of 0.65 ohm, this board the ring's 0402 of 1.08 ohm at mo
   has no power at all.
 - **The 32.768 kHz crystal is fitted.** The ring leaves it out to save room. The band keeps
   a link alive for days, where a more accurate clock shortens every listening window.
-- **Pads, not a socket.** Two spring contacts reach two pads on the back of the pod, at one
-  end. A pod laid in its dock the wrong way round touches nothing, so there is no reverse
-  polarity to protect against. Two more pads carry SWDIO and SWDCLK: the pod can be
-  reprogrammed closed. Bee's first model has a USB-C socket on its back instead; that
-  needs no dock and gives up the seal.
+- **Pads, not a socket — unified for Vade Hub magnetic overnight charging.** To share one
+  symmetric charging standard across `manent-ring`, `manent-clip`, `vade-lens`, `manent-pendant`,
+  and `vade-hub`, the `0.9 mm` exterior back shell embeds **3 flush inlaid gold pads `GND — VBUS
+  (5 V, <= 100 mA) — GND` at `2.5 mm` pitch** (`0.25 mm` overmolded pads + `0.12 mm` internal
+  flex bridge = zero internal Z stack penalty under the cell) flanked by **2× `NdFeB N52`
+  (`Ø 3.0 × 1.0 mm`) antisymmetric `N`/`S` alignment magnets at `±14.0 mm`** along the pod's
+  longitudinal axis — placed strictly outboard of the centered `25.0 × 15.0 mm` (`±12.5 mm`)
+  LiPo cell in the empty end zones (`~3.7 mm` Z clearance beneath the bottom-port `T5838`
+  microphones, whose acoustic ports exit upward through the board and front shell). This lets
+  the band snap horizontally onto the left-sidewall magnetic auxiliary dock of `vade-hub`
+  overnight with its strap tails resting flat on the nightstand (or onto a standalone puck),
+  while producing the calibrated `ΔB_y` signature for `vade-hub`'s 3-axis `TMAG5273` Hall
+  sensor (`0 V` at rest in pocket) with zero reverse-polarity risk. On Rev 0, the two outer
+  exterior `GND` pads bridge inside the back shell insert to the PCB's `charge -` (`GND`)
+  spring contact so the routed board stays unchanged; Rev 1 will add a dedicated third PCB
+  charging spring contact. Two secondary service pads carry `SWDIO` and `SWDCLK` offset
+  outside the dock zone so the pod can still be reprogrammed closed. Bee's first model has a
+  USB-C socket on its back instead; that needs no dock and gives up the seal.
 - **Button to the power chip only**, as on the ring: to its ship-mode input, which pulls it
   up towards the cell voltage. The microcontroller learns of a press, and of its release,
   from the power chip's interrupt, and times the 2 s hold from the two. The first draft
@@ -189,7 +202,9 @@ reference takes a 0603 of 0.65 ohm, this board the ring's 0402 of 1.08 ohm at mo
   board, a gasket between board and front shell, and a hole in the shell behind a membrane.
 - The cell lies between the two microphones. That limits it to 25 mm in a 36 mm pod.
 - Openings in the front shell: two microphone holes, a light pipe, and a thinned or
-  two-material zone over the button. In the back shell: four contact pads.
+  two-material zone over the button. In the back shell: three inlaid charging pads
+  (`GND-VBUS-GND`), two offset `SWDIO`/`SWDCLK` service pads, and two end-zone alignment
+  magnets (`±14.0 mm`, clear of the centered cell).
 - The antenna takes one corner of the board, at the end away from the contacts, with no
   copper under it.
 

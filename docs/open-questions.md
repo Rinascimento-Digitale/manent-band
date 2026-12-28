@@ -6,7 +6,7 @@ Each has a draft answer in the design, chosen so the scripts had something to ch
 
 | Question | Why it matters | Draft |
 | --- | --- | --- |
-| Pads on the back with a dock, or a USB-C socket | Pads keep the pod closed; a socket needs no dock | pads |
+| Pads on the back with a dock, or a USB-C socket | Pads keep the pod closed and enable magnetic snap-on charging on `vade-hub`'s left flank; a socket needs no dock | pads (`GND-VBUS-GND` 2.5 mm pitch inlaid flush + 2× `NdFeB N52` `Ø 3 × 1 mm` at `±14.0 mm` N/S) |
 | Pod size | 36 x 19 x 9 holds about 120 mAh; 38 x 22 x 10 about 170 mAh | 36 x 19 x 9 |
 | One microphone or two | The second costs a part and a hole; whether a covered port loses speech is not measured | two |
 | Button on the outer face or on the side | The face is where Bee has it; `mnemo-band`'s carrier board asks for the side | outer face, centre |
